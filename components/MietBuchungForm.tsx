@@ -242,7 +242,8 @@ const MietBuchungForm = ({ start = {} }: { start?: StartWerte }) => {
                     </div>
                 </div>
                 <p className="text-sm text-slate-600">
-                    An- und Abreisetag zählen jeweils als Miettag.
+                    An- und Abreisetag zählen jeweils als Miettag. Geht der Nutzungszeitraum über Mitternacht, so
+                    ist auch der Folgetag zu buchen.
                 </p>
             </fieldset>
 
