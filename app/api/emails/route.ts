@@ -11,6 +11,7 @@ import {
     ueberschneidung,
 } from "@/lib/buchungen";
 import { dateAusTag, formatZeitraum, istGueltigerTag } from "@/lib/datum";
+import { rateLimiter, smtpKonfiguration } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -25,36 +26,7 @@ const anfrageSchema = z.object({
     website: z.string().optional(),
 });
 
-// Einfache Begrenzung pro IP (im Speicher des Prozesses)
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const anfragenProIp = new Map<string, number[]>();
-
-function zuVieleAnfragen(ip: string) {
-    const jetzt = Date.now();
-    const zeiten = (anfragenProIp.get(ip) ?? []).filter((t) => jetzt - t < RATE_WINDOW_MS);
-    zeiten.push(jetzt);
-    anfragenProIp.set(ip, zeiten);
-    return zeiten.length > RATE_LIMIT;
-}
-
-function smtpKonfiguration() {
-    const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MIETANFRAGE_FROM, MIETANFRAGE_TO } = process.env;
-    if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MIETANFRAGE_FROM || !MIETANFRAGE_TO) return null;
-
-    const port = Number(SMTP_PORT ?? 465);
-    return {
-        transport: {
-            host: SMTP_HOST,
-            port,
-            // Port 465: direkt TLS, sonst STARTTLS
-            secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
-            auth: { user: SMTP_USER, pass: SMTP_PASS },
-        },
-        from: MIETANFRAGE_FROM,
-        to: MIETANFRAGE_TO.split(",").map((a) => a.trim()).filter(Boolean),
-    };
-}
+const zuVieleAnfragen = rateLimiter(5, 10 * 60 * 1000);
 
 export async function POST(req: NextRequest) {
     let body: unknown;
