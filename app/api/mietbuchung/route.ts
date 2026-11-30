@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
         ...preis.posten.map((p) => `${p.text}${p.detail ? ` (${p.detail})` : ""}: ${euro(p.betrag)}`),
         `Vorläufige Gesamtsumme: ${euro(preis.summe)}`,
         `davon Kaution – sofort fällig: ${euro(preis.kaution)} (Verwendungszweck: Kaution ${referenz})`,
-        `Restbetrag – nach der Buchung per Rechnung: ${euro(preis.rest)}`,
+        `Restbetrag – nach der Vermietung per Rechnung: ${euro(preis.rest)}`,
         "",
         "Mit Eingang der Kaution ist die Reservierung bestätigt.",
     ].join("\n");

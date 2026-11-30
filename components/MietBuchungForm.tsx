@@ -93,9 +93,9 @@ const PreisTabelle = ({ preis }: { preis: MietPreis }) => (
                 <p className="mt-1 text-sm">Mit Eingang der Kaution ist die Reservierung bestätigt.</p>
             </div>
             <div className="rounded-xl bg-alb-50 p-4">
-                <p className="text-sm font-semibold text-alb-600">Später: Restbetrag</p>
+                <p className="text-sm font-semibold text-alb-600">Später: vorläufiger Restbetrag</p>
                 <p className="text-2xl font-extrabold text-alb-900 tabular-nums">{euro(preis.rest)}</p>
-                <p className="mt-1 text-sm">Wird nach der Buchung in Rechnung gestellt.</p>
+                <p className="mt-1 text-sm">Wird nach der Vermietung in Rechnung gestellt.</p>
             </div>
         </div>
     </div>

@@ -57,7 +57,7 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
                                 Verwendungszweck: Kaution {d.referenz}
                             </Text>
                             <Text style={paragraph}>
-                                Den Restbetrag von {euro(d.preis.rest)} stellen wir Ihnen nach der Buchung in Rechnung.
+                                Den Restbetrag von {euro(d.preis.rest)} stellen wir Ihnen nach der Vermietung in Rechnung.
                                 Bei Fragen antworten Sie einfach auf diese E-Mail.
                             </Text>
                         </>
@@ -113,7 +113,7 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
                         <Column style={{ ...paragraph, textAlign: "right" }}>{euro(d.preis.kaution)}</Column>
                     </Row>
                     <Row>
-                        <Column style={paragraph}>Restbetrag – nach der Buchung per Rechnung</Column>
+                        <Column style={paragraph}>Restbetrag – nach der Vermietung per Rechnung</Column>
                         <Column style={{ ...paragraph, textAlign: "right" }}>{euro(d.preis.rest)}</Column>
                     </Row>
 
