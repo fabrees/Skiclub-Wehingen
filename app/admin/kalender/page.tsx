@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Copy } from "lucide-react";
+import { ChevronLeft, ChevronRight, Copy, Send } from "lucide-react";
 import type { BuchungJson } from "@/lib/buchungen";
 import {
   dateAusTag,
@@ -156,6 +156,20 @@ const BuchungsKalenderAdmin = () => {
 
   const verlaengern = (id: number) =>
     anfrage(`/api/admin/buchungen/${id}`, "PATCH", { sperreVerlaengern: true }, "Sperre verlängert.");
+
+  // Link auf die Buchungsseite mit den gespeicherten Angaben an den Mieter schicken
+  const buchungslinkSenden = async (b: Buchung) => {
+    if (!b.email) return;
+    const ungespeichert =
+      entwurf?.id === b.id &&
+      (entwurf.von !== b.von || entwurf.bis !== b.bis || entwurf.name !== (b.name ?? "") || entwurf.email !== b.email);
+    if (ungespeichert) {
+      setMeldung({ text: "Bitte die Änderungen zuerst speichern – verschickt werden die gespeicherten Angaben.", fehler: true });
+      return;
+    }
+    if (!confirm(`Link zur verbindlichen Buchung (${formatZeitraum(b.von, b.bis)}) an ${b.email} senden?`)) return;
+    await anfrage(`/api/admin/buchungen/${b.id}/buchungslink`, "POST", undefined, `Buchungslink an ${b.email} gesendet.`);
+  };
 
   const einstellungenSpeichern = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -457,6 +471,16 @@ const BuchungsKalenderAdmin = () => {
                       </button>
                     </>
                   )}
+                  {ausgewaehlt?.email && (
+                    <button
+                      type="button"
+                      onClick={() => buchungslinkSenden(ausgewaehlt)}
+                      className="inline-flex items-center gap-2 rounded-full border border-brand-500 px-5 py-2 font-semibold text-brand-700 hover:bg-brand-50"
+                    >
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      Buchungslink senden
+                    </button>
+                  )}
                   {entwurf.id && (
                     <button
                       type="button"
@@ -493,7 +517,7 @@ const BuchungsKalenderAdmin = () => {
                         <span className="block text-slate-500">geblockt bis {formatZeit(b.geblocktBis)}</span>
                       )}
                     </button>
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => bestaetigen(b.id)}
@@ -501,6 +525,15 @@ const BuchungsKalenderAdmin = () => {
                       >
                         Bestätigen
                       </button>
+                      {b.email && (
+                        <button
+                          type="button"
+                          onClick={() => buchungslinkSenden(b)}
+                          className="rounded-full border border-brand-500 bg-white px-3 py-1 text-xs font-semibold text-brand-700"
+                        >
+                          Buchungslink senden
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => loeschen(b.id)}
