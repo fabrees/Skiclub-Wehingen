@@ -7,7 +7,7 @@ import isAuthorized from "@/app/api/auth/[...nextauth]/auth-helpers";
 import { BuchungsLink } from "@/components/emails/BuchungsLink";
 import { buchungsLink } from "@/lib/buchungslink";
 import { formatZeitraum, tagAusDate } from "@/lib/datum";
-import { smtpKonfiguration } from "@/lib/mail";
+import { oeffentlicheUrl, smtpKonfiguration } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -32,8 +32,7 @@ export async function POST(req: NextRequest, { params }: Kontext) {
     return NextResponse.json({ error: "Der Mailversand ist nicht eingerichtet (SMTP_*)." }, { status: 503 });
   }
 
-  // Öffentliche Adresse der Seite: NEXTAUTH_URL ist je Umgebung gesetzt (live/test)
-  const basisUrl = process.env.NEXTAUTH_URL || req.nextUrl.origin;
+  const basisUrl = oeffentlicheUrl(req);
   const von = tagAusDate(buchung.von);
   const bis = tagAusDate(buchung.bis);
   const link = buchungsLink(basisUrl, { von, bis, name: buchung.name, email: email.data });

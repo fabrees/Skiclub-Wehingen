@@ -26,5 +26,7 @@ export const buchungAendernSchema = z
   .extend({
     // Sperrfrist einer Anfrage um die eingestellte Zeit verlängern
     sperreVerlaengern: z.boolean().optional(),
+    // Beim Bestätigen einer Anfrage den Antragsteller per Mail informieren
+    benachrichtigen: z.boolean().optional(),
   })
   .refine(zeitraumOk, zeitraumFehler);

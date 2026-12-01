@@ -1,6 +1,6 @@
-import { Button, Link, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 import * as React from "react";
-import { Feld, MailLayout, stil } from "@/components/emails/MailLayout";
+import { Feld, Knopf, LinkZumKopieren, MailLayout, stil } from "@/components/emails/MailLayout";
 
 export type BuchungsLinkDaten = {
     name?: string;
@@ -20,30 +20,13 @@ export const BuchungsLink = ({ d }: { d: BuchungsLinkDaten }) => (
 
         <Feld titel="Zeitraum">{d.zeitraum}</Feld>
 
-        <Button href={d.link} style={knopf}>
-            Jetzt verbindlich buchen
-        </Button>
+        <Knopf href={d.link}>Jetzt verbindlich buchen</Knopf>
 
         <Text style={stil.text}>Mit Eingang der Kaution ist Ihre Reservierung bestätigt.</Text>
-        <Text style={stil.klein}>
-            Falls der Knopf nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:
-            <br />
-            <Link href={d.link} style={{ color: "#1279BF", wordBreak: "break-all" }}>{d.link}</Link>
-        </Text>
+        <LinkZumKopieren href={d.link} />
         <Text style={stil.text}>Bei Fragen antworten Sie einfach auf diese E-Mail.</Text>
     </MailLayout>
 );
 
 export default BuchungsLink;
 
-const knopf = {
-    display: "inline-block",
-    margin: "20px 0 8px",
-    padding: "12px 24px",
-    borderRadius: "999px",
-    backgroundColor: "#1279BF",
-    color: "#ffffff",
-    fontSize: "15px",
-    fontWeight: "700",
-    textDecoration: "none",
-};

@@ -1,4 +1,4 @@
-import { Body, Column, Container, Head, Heading, Hr, Html, Preview, Row, Section, Text } from "@react-email/components";
+import { Body, Button, Column, Container, Head, Heading, Hr, Html, Link, Preview, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 
 // Gemeinsames Layout und Stile aller Vereins-Mails.
@@ -107,6 +107,37 @@ export const BetragZeile = ({ text, detail, betrag, fett }: { text: string; deta
         </Column>
     </Row>
 );
+
+// Blauer Knopf als Link; dazu passend LinkZumKopieren, falls der Knopf nicht geht
+export const Knopf = ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <Button href={href} style={knopf}>
+        {children}
+    </Button>
+);
+
+export const LinkZumKopieren = ({ href }: { href: string }) => (
+    <Text style={stil.klein}>
+        Falls der Knopf nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:
+        <br />
+        <Link href={href} style={{ color: farbe.akzent, wordBreak: "break-all" }}>{href}</Link>
+    </Text>
+);
+
+export const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+    <Link href={href} style={{ color: farbe.akzent }}>{children}</Link>
+);
+
+const knopf = {
+    display: "inline-block",
+    margin: "16px 0 8px",
+    padding: "12px 24px",
+    borderRadius: "999px",
+    backgroundColor: farbe.akzent,
+    color: "#ffffff",
+    fontSize: "15px",
+    fontWeight: "700",
+    textDecoration: "none",
+};
 
 const karte = {
     maxWidth: "600px",

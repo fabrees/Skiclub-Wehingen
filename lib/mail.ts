@@ -29,3 +29,9 @@ export function rateLimiter(limit: number, fensterMs: number) {
         return zeiten.length > limit;
     };
 }
+
+// Öffentliche Adresse der Website für Links in Mails.
+// NEXTAUTH_URL ist je Umgebung gesetzt (live/test), sonst die Adresse der Anfrage.
+export function oeffentlicheUrl(req: { nextUrl: { origin: string } }) {
+    return process.env.NEXTAUTH_URL || req.nextUrl.origin;
+}
