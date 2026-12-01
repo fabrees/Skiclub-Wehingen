@@ -7,7 +7,7 @@ export const MIETVERTRAG_TITEL = "Mietvertrag für die Wehinger Skihütte";
 
 export const MIETVERTRAG_PUNKTE = [
   "Die Mieter bringen die Getränke und das Essen selbst mit.",
-  "Alle benutzten Räume müssen nach Beendigung der Feier sauber geputzt werden. Bei ungenügender Reinigung ist eine Putzgebühr von 30€ zu bezahlen.",
+  "Alle benutzten Räume müssen nach Beendigung der Feier sauber geputzt werden. Bei ungenügender Reinigung ist eine Putzgebühr von mindestens 30€ zu bezahlen.",
   "Alle benutzten Gläser, sowie benutztes Geschirr müssen sorgfältig gereinigt werden und vor Verwendung nochmals gespült werden.",
   "Für entstandene Schäden an Gebäude, Einrichtung, Geschirr haftet der Mieter. Die Kaution wird dabei mit verrechnet.",
   "Ab 22 Uhr ist Musik auf Zimmerlautstärke zu beschränken und im Außenbereich auf Rücksicht der Nachbarschaft Lärm jeglicher Art durch Personen und Fahrzeuge verträglich zu halten.",

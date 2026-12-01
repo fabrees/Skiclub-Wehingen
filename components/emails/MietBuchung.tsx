@@ -25,12 +25,24 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
         <Head />
         <Preview>{`Skihütte ${d.zeitraum} – Buchung ${d.referenz}`}</Preview>
         <Body style={main}>
-            <Container style={container}>
-                <Section style={content}>
-                    <Heading style={{ ...paragraph, fontSize: "20px", fontWeight: "bold", marginTop: "24px" }}>
-                        {fuer === "mieter" ? "Ihre Buchung der Skihütte" : "Neue Buchung der Skihütte"}
-                    </Heading>
-                    <Hr style={hr} />
+            {/* Hintergrund als eigene Tabelle: Webmailer entfernen oft das <body>-Styling */}
+            <Section style={aussen}>
+                <Row>
+                    <Column style={{ padding: "32px 12px" }}>
+            <Container style={karte}>
+                <Section style={kopf}>
+                    <Row>
+                        <Column style={{ padding: "24px 32px" }}>
+                            <Text style={kopfMarke}>SKICLUB WEHINGEN E.V.</Text>
+                            <Heading style={kopfTitel}>
+                                {fuer === "mieter" ? "Ihre Buchung der Skihütte" : "Neue Buchung der Skihütte"}
+                            </Heading>
+                        </Column>
+                    </Row>
+                </Section>
+                <Section>
+                    <Row>
+                        <Column style={{ padding: "12px 32px 28px" }}>
 
                     {fuer === "mieter" ? (
                         <>
@@ -93,7 +105,7 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
                     )}
 
                     <Hr style={hr} />
-                    <Text style={label}>Vorläufige Kosten (Preisliste Stand {PREISLISTE_STAND})</Text>
+                    <Text style={{ ...label, marginBottom: "8px" }}>Vorläufige Kosten (Preisliste Stand {PREISLISTE_STAND})</Text>
                     {d.preis.posten.map((p, i) => (
                         <Row key={i}>
                             <Column style={{ ...paragraph, padding: "4px 0" }}>
@@ -141,29 +153,43 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
                     {MIETBEDINGUNGEN.map((b) => (
                         <Text key={b} style={{ ...paragraph, fontSize: "13px", margin: "4px 0" }}>• {b}</Text>
                     ))}
-                </Section>
-
-                <Section style={{ ...content, paddingBottom: 30 }}>
-                    <Hr style={hr} />
-                    <Text style={{ ...paragraph, fontSize: "12px", textAlign: "center", margin: 0 }}>
-                        © Skiclub Wehingen e.V. - Steighof 1, 78564 Wehingen
-                    </Text>
+                        </Column>
+                    </Row>
                 </Section>
             </Container>
+            <Container>
+                <Text style={fuss}>
+                    Skiclub Wehingen e.V. · Steighof 1 · 78564 Wehingen
+                    <br />
+                    sc-wehingen.de
+                </Text>
+            </Container>
+                    </Column>
+                </Row>
+            </Section>
         </Body>
     </Html>
 );
 
 export default MietBuchung;
 
-const main = {
-    backgroundColor: "#dbddde",
-    fontFamily:
-        '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
+const schrift =
+    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif';
+// Farben der Website: Alb-Blau hell als Fläche, Gletscherblau als Akzent
+const main = { margin: 0, padding: 0, backgroundColor: "#F3F7FB", fontFamily: schrift };
+const aussen = { width: "100%", backgroundColor: "#F3F7FB" };
+const karte = {
+    maxWidth: "600px",
+    backgroundColor: "#ffffff",
+    border: "1px solid #E3EDF6",
+    borderRadius: "12px",
+    overflow: "hidden",
 };
-const container = { margin: "30px auto", backgroundColor: "#fff", borderRadius: 5, overflow: "hidden" };
-const content = { padding: "0 40px" };
-const paragraph = { fontSize: "14px", lineHeight: "22px", color: "#3c4043" };
+const kopf = { backgroundColor: "#1279BF" };
+const kopfMarke = { margin: 0, fontSize: "12px", lineHeight: "18px", letterSpacing: "1.5px", fontWeight: "700", color: "#CDE6F6" };
+const kopfTitel = { margin: "6px 0 0", fontSize: "22px", lineHeight: "28px", fontWeight: "800", color: "#ffffff" };
+const fuss = { margin: "16px 0 0", fontSize: "12px", lineHeight: "18px", textAlign: "center" as const, color: "#2F5B85" };
+const paragraph = { fontSize: "14px", lineHeight: "22px", color: "#14283D" };
 const label = { fontSize: "14px", lineHeight: "26px", fontWeight: "700", color: "#1279BF", marginBottom: "-12px" };
 const box = { backgroundColor: "#EAF4FB", padding: "16px", borderRadius: 8 };
-const hr = { borderColor: "#e8eaed", margin: "20px 0" };
+const hr = { borderColor: "#E3EDF6", margin: "20px 0" };
