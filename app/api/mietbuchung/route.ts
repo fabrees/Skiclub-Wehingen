@@ -6,12 +6,14 @@ import { z } from "zod";
 import { MietBuchung, MietBuchungDaten } from "@/components/emails/MietBuchung";
 import { formatZeitraum, heute, istGueltigerTag } from "@/lib/datum";
 import { rateLimiter, smtpKonfiguration } from "@/lib/mail";
+import { MIETVERTRAG_PUNKTE, MIETVERTRAG_TITEL, MIETVERTRAG_ZUSTIMMUNG } from "@/lib/mietvertrag";
 import {
     berechneMietpreis,
     euro,
     GASTGRUPPEN,
     HEIZPILZ,
     MAX_UEBERNACHTUNG,
+    MIETBEDINGUNGEN,
     PERGOLA,
     pruefeMietEingabe,
 } from "@/lib/mietpreise";
@@ -109,6 +111,12 @@ export async function POST(req: NextRequest) {
     const name = `${e.firstName} ${e.lastName}`;
     const bank = bankverbindung();
 
+    const zugestimmtAm = new Date().toLocaleString("de-DE", {
+        timeZone: "Europe/Berlin",
+        dateStyle: "medium",
+        timeStyle: "short",
+    }) + " Uhr";
+
     const daten: MietBuchungDaten = {
         referenz,
         zeitraum,
@@ -123,6 +131,7 @@ export async function POST(req: NextRequest) {
         nachricht: e.nachricht || undefined,
         preis,
         bank,
+        zugestimmtAm,
     };
 
     const text = [
@@ -138,6 +147,19 @@ export async function POST(req: NextRequest) {
         `Restbetrag – nach der Vermietung per Rechnung: ${euro(preis.rest)}`,
         "",
         "Mit Eingang der Kaution ist die Reservierung bestätigt.",
+        "",
+        MIETVERTRAG_TITEL,
+        `Buchung von ${zeitraum}`,
+        ...MIETVERTRAG_PUNKTE.map((p, i) => `${i + 1}. ${p}`),
+        "",
+        MIETVERTRAG_ZUSTIMMUNG,
+        `Name: ${name}`,
+        `Anschrift: ${daten.anschrift}`,
+        `Telefon: ${e.telefon}`,
+        `Zugestimmt über das Buchungsformular der Website am ${zugestimmtAm}`,
+        "",
+        "Weitere Hinweise laut Preisliste:",
+        ...MIETBEDINGUNGEN.map((b) => `- ${b}`),
     ].join("\n");
 
     const transport = nodemailer.createTransport(konfig.transport);

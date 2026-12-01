@@ -1,6 +1,7 @@
 import { Body, Column, Container, Head, Heading, Hr, Html, Preview, Row, Section, Text } from "@react-email/components";
 import * as React from "react";
 import { euro, MIETBEDINGUNGEN, MietPreis, PREISLISTE_STAND } from "@/lib/mietpreise";
+import { MIETVERTRAG_PUNKTE, MIETVERTRAG_TITEL, MIETVERTRAG_ZUSTIMMUNG } from "@/lib/mietvertrag";
 
 export type MietBuchungDaten = {
     referenz: string;
@@ -16,6 +17,7 @@ export type MietBuchungDaten = {
     nachricht?: string;
     preis: MietPreis;
     bank: { kontoinhaber: string; iban: string; bank?: string } | null;
+    zugestimmtAm: string; // Datum und Uhrzeit der Zustimmung zum Mietvertrag
 };
 
 export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuchungDaten }) => (
@@ -118,7 +120,24 @@ export const MietBuchung = ({ fuer, d }: { fuer: "verein" | "mieter"; d: MietBuc
                     </Row>
 
                     <Hr style={hr} />
-                    <Text style={label}>Mietbedingungen</Text>
+                    <Text style={label}>{MIETVERTRAG_TITEL}</Text>
+                    <Text style={paragraph}>Buchung von {d.zeitraum}</Text>
+                    {MIETVERTRAG_PUNKTE.map((p, i) => (
+                        <Text key={p} style={{ ...paragraph, margin: "6px 0" }}>{i + 1}. {p}</Text>
+                    ))}
+                    <Text style={{ ...paragraph, ...box }}>
+                        <strong>{MIETVERTRAG_ZUSTIMMUNG}</strong>
+                        <br />
+                        Name: {d.name}
+                        <br />
+                        Anschrift: {d.anschrift}
+                        <br />
+                        Telefon: {d.telefon}
+                        <br />
+                        Zugestimmt über das Buchungsformular der Website am {d.zugestimmtAm}
+                    </Text>
+
+                    <Text style={label}>Weitere Hinweise laut Preisliste</Text>
                     {MIETBEDINGUNGEN.map((b) => (
                         <Text key={b} style={{ ...paragraph, fontSize: "13px", margin: "4px 0" }}>• {b}</Text>
                     ))}

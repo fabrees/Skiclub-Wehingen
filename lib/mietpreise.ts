@@ -13,7 +13,7 @@ export const SAISON_NAME: Record<Saison, string> = {
   winter: "Winter (01.10. – 30.04.)",
 };
 
-export const KAUTION = 5000;
+export const KAUTION = 10000; // laut Mietvertrag
 
 export const MIETE: Record<Saison, { ersterTag: number; folgetag: number }> = {
   sommer: { ersterTag: 32000, folgetag: 8000 },
@@ -152,11 +152,9 @@ export function berechneMietpreis(e: MietEingabe): MietPreis {
   return { tage: tage.length, naechte, posten, summe, kaution: KAUTION, rest: Math.max(summe - KAUTION, 0) };
 }
 
-// Hinweise aus der Preisliste, die nicht in die Summe eingehen
+// Hinweise aus der Preisliste, die nicht in die Summe eingehen.
+// Die Reinigung regelt der Mietvertrag (lib/mietvertrag.ts).
 export const MIETBEDINGUNGEN = [
   "Die Preise verstehen sich inkl. 19 % MwSt und inkl. Küchenbenutzung.",
-  "Bettzeug (Schlafsack, Spannleintuch usw.) ist mitzubringen.",
-  "Die Skihütte ist sauber und gereinigt zu verlassen. Bei dann noch vorhandenen Verunreinigungen ist eine Gebühr von mindestens 30 Euro zu entrichten.",
-  "Die Kaution wird mit der Rechnung verrechnet und gilt als Vorauszahlung.",
   "Eine Rückzahlung der Kaution erfolgt – auch bei Rücktritt vom Mietvertrag – nicht.",
 ];

@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { formatZeitraum, heute, istGueltigerTag } from "@/lib/datum";
+import { MIETVERTRAG_PUNKTE, MIETVERTRAG_TITEL, MIETVERTRAG_ZUSTIMMUNG } from "@/lib/mietvertrag";
 import {
     berechneMietpreis,
     euro,
@@ -450,23 +451,28 @@ const MietBuchungForm = ({ start = {} }: { start?: StartWerte }) => {
                 </div>
             </fieldset>
 
-            {/* Bedingungen */}
-            <fieldset className="space-y-3 rounded-2xl bg-alb-50 p-5">
-                <legend className="sr-only">Mietbedingungen</legend>
-                <p className="font-semibold text-alb-900">Mietbedingungen laut Preisliste</p>
-                <ul className="list-disc space-y-1 pl-5 text-sm">
-                    {MIETBEDINGUNGEN.map((b) => <li key={b}>{b}</li>)}
-                </ul>
-                <label className="flex items-start gap-3 pt-2">
+            {/* Mietvertrag und Bedingungen */}
+            <fieldset className="space-y-4 rounded-2xl bg-alb-50 p-5">
+                <legend className="sr-only">{MIETVERTRAG_TITEL}</legend>
+                <div>
+                    <p className="text-xl font-extrabold text-alb-900">5. {MIETVERTRAG_TITEL}</p>
+                    <ol className="mt-3 list-decimal space-y-2 pl-5">
+                        {MIETVERTRAG_PUNKTE.map((p) => <li key={p}>{p}</li>)}
+                    </ol>
+                </div>
+                <div>
+                    <p className="font-semibold text-alb-900">Weitere Hinweise laut Preisliste</p>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                        {MIETBEDINGUNGEN.map((b) => <li key={b}>{b}</li>)}
+                    </ul>
+                </div>
+                <label className="flex items-start gap-3 rounded-xl bg-white p-4 font-semibold text-alb-900 ring-1 ring-slate-200">
                     <input
                         type="checkbox"
-                        {...register("bedingungen", { required: "Bitte bestätigen Sie die Mietbedingungen" })}
+                        {...register("bedingungen", { required: "Bitte bestätigen Sie den Mietvertrag" })}
                         className="mt-1 h-5 w-5 shrink-0 accent-brand-500"
                     />
-                    <span>
-                        Ich habe die Mietbedingungen gelesen und buche die Skihütte verbindlich. Mir ist bekannt, dass
-                        die Reservierung erst mit Eingang der Kaution bestätigt ist.
-                    </span>
+                    <span>{MIETVERTRAG_ZUSTIMMUNG}</span>
                 </label>
                 <FehlerText text={errors.bedingungen?.message} />
             </fieldset>
