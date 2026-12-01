@@ -1,4 +1,4 @@
-import { RentingInfo } from "@/components/emails/RentingInfo";
+import { MietAnfrage } from "@/components/emails/MietAnfrage";
 import { render } from "@react-email/components";
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
 
     const zeitraum = formatZeitraum(von, bis);
     try {
-        const html = await render(RentingInfo(firstName, lastName, email, message, zeitraum));
+        const html = await render(MietAnfrage({ d: { vorname: firstName, nachname: lastName, email, nachricht: message, zeitraum } }));
         const text = `Neue Mietanfrage von der Skiclub-Website\n\nZeitraum: ${zeitraum}\nVorname: ${firstName}\nNachname: ${lastName}\nE-Mail: ${email}\n\nNachricht:\n${message}\n`;
 
         await nodemailer.createTransport(konfig.transport).sendMail({
