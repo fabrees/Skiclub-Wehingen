@@ -123,13 +123,12 @@ export function berechneMietpreis(e: MietEingabe): MietPreis {
     }
   }
 
-  // Zusatzleistungen werden je Miettag berechnet
-  const tagText = `${tage.length} ${tage.length === 1 ? "Tag" : "Tage"}`;
+  // Zusatzleistungen sind Pauschalen je Mietung, unabhängig von der Dauer
   for (const extra of [
     e.pergola !== "keine" ? PERGOLA[e.pergola] : null,
     e.heizpilz !== "keiner" ? HEIZPILZ[e.heizpilz] : null,
   ]) {
-    if (extra) posten.push({ text: extra.name, detail: `${tagText} × ${euro(extra.preis)}`, betrag: tage.length * extra.preis });
+    if (extra) posten.push({ text: extra.name, betrag: extra.preis });
   }
 
   if (e.uebernachtung && naechte > 0) {

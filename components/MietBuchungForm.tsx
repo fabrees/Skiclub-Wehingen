@@ -310,7 +310,7 @@ const MietBuchungForm = ({ start = {} }: { start?: StartWerte }) => {
                         <select id="pergola" {...register("pergola")} className={inputClass(false)}>
                             {(Object.keys(PERGOLA) as PergolaOption[]).map((k) => (
                                 <option key={k} value={k}>
-                                    {PERGOLA[k].name}{PERGOLA[k].preis ? ` (+ ${euro(PERGOLA[k].preis)} je Tag)` : ""}
+                                    {PERGOLA[k].name}{PERGOLA[k].preis ? ` (+ ${euro(PERGOLA[k].preis)})` : ""}
                                 </option>
                             ))}
                         </select>
@@ -320,7 +320,7 @@ const MietBuchungForm = ({ start = {} }: { start?: StartWerte }) => {
                         <select id="heizpilz" {...register("heizpilz")} className={inputClass(false)}>
                             {(Object.keys(HEIZPILZ) as HeizpilzOption[]).map((k) => (
                                 <option key={k} value={k}>
-                                    {HEIZPILZ[k].name}{HEIZPILZ[k].preis ? ` (+ ${euro(HEIZPILZ[k].preis)} je Tag)` : ""}
+                                    {HEIZPILZ[k].name}{HEIZPILZ[k].preis ? ` (+ ${euro(HEIZPILZ[k].preis)})` : ""}
                                 </option>
                             ))}
                         </select>
