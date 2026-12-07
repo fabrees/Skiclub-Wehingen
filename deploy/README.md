@@ -110,6 +110,21 @@ darf. Mehrere Empfänger in `MIETANFRAGE_TO` mit Komma trennen. Antworten auf
 die Mail gehen automatisch an die anfragende Person (Reply-To). Fehlt eine
 der Variablen, zeigt das Formular „Der Versand ist derzeit nicht möglich“.
 
+Dieselben Variablen nutzt auch die verbindliche Buchung unter `/mieten/buchen`:
+Sie geht an `MIETANFRAGE_TO` und als Bestätigung an den Mieter (dessen
+Antworten gehen an die erste Adresse aus `MIETANFRAGE_TO`). Optional die
+Bankverbindung für die Kaution, die dann im Formular und in der Mail steht:
+
+```bash
+MIETBUCHUNG_KONTOINHABER="Skiclub Wehingen e.V."
+MIETBUCHUNG_IBAN="DE00 0000 0000 0000 0000 00"
+MIETBUCHUNG_BANK="Name der Bank"   # optional
+```
+
+Fehlt sie, heißt es „Die Bankverbindung teilt Ihnen der Hüttenwart mit“.
+Die Preise stehen in `lib/mietpreise.ts` – bei neuer Preisliste dort und im
+PDF unter `public/documents` anpassen.
+
 In `.env.staging` `MIETANFRAGE_TO` auf eine eigene Testadresse setzen, damit
 Tests auf der Testseite nicht beim Verein landen.
 

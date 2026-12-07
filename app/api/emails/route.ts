@@ -1,4 +1,4 @@
-import { RentingInfo } from "@/components/emails/RentingInfo";
+import { MietAnfrage } from "@/components/emails/MietAnfrage";
 import { render } from "@react-email/components";
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
@@ -11,6 +11,7 @@ import {
     ueberschneidung,
 } from "@/lib/buchungen";
 import { dateAusTag, formatZeitraum, istGueltigerTag } from "@/lib/datum";
+import { rateLimiter, smtpKonfiguration } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -25,36 +26,7 @@ const anfrageSchema = z.object({
     website: z.string().optional(),
 });
 
-// Einfache Begrenzung pro IP (im Speicher des Prozesses)
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const anfragenProIp = new Map<string, number[]>();
-
-function zuVieleAnfragen(ip: string) {
-    const jetzt = Date.now();
-    const zeiten = (anfragenProIp.get(ip) ?? []).filter((t) => jetzt - t < RATE_WINDOW_MS);
-    zeiten.push(jetzt);
-    anfragenProIp.set(ip, zeiten);
-    return zeiten.length > RATE_LIMIT;
-}
-
-function smtpKonfiguration() {
-    const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MIETANFRAGE_FROM, MIETANFRAGE_TO } = process.env;
-    if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MIETANFRAGE_FROM || !MIETANFRAGE_TO) return null;
-
-    const port = Number(SMTP_PORT ?? 465);
-    return {
-        transport: {
-            host: SMTP_HOST,
-            port,
-            // Port 465: direkt TLS, sonst STARTTLS
-            secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
-            auth: { user: SMTP_USER, pass: SMTP_PASS },
-        },
-        from: MIETANFRAGE_FROM,
-        to: MIETANFRAGE_TO.split(",").map((a) => a.trim()).filter(Boolean),
-    };
-}
+const zuVieleAnfragen = rateLimiter(5, 10 * 60 * 1000);
 
 export async function POST(req: NextRequest) {
     let body: unknown;
@@ -147,7 +119,7 @@ export async function POST(req: NextRequest) {
 
     const zeitraum = formatZeitraum(von, bis);
     try {
-        const html = await render(RentingInfo(firstName, lastName, email, message, zeitraum));
+        const html = await render(MietAnfrage({ d: { vorname: firstName, nachname: lastName, email, nachricht: message, zeitraum } }));
         const text = `Neue Mietanfrage von der Skiclub-Website\n\nZeitraum: ${zeitraum}\nVorname: ${firstName}\nNachname: ${lastName}\nE-Mail: ${email}\n\nNachricht:\n${message}\n`;
 
         await nodemailer.createTransport(konfig.transport).sendMail({

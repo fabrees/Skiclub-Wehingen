@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Copy } from "lucide-react";
+import { ChevronLeft, ChevronRight, Copy, Send } from "lucide-react";
 import type { BuchungJson } from "@/lib/buchungen";
 import {
   dateAusTag,
@@ -156,6 +156,48 @@ const BuchungsKalenderAdmin = () => {
 
   const verlaengern = (id: number) =>
     anfrage(`/api/admin/buchungen/${id}`, "PATCH", { sperreVerlaengern: true }, "Sperre verlängert.");
+
+  // Meldung nach Bestätigen/Ablehnen mit Mail an den Antragsteller
+  const mailMeldung = (aktion: string, b: Buchung, mail: string | null | undefined) => {
+    if (mail === "gesendet") setMeldung({ text: `${aktion} – Mail an ${b.email} gesendet.` });
+    else if (mail === "fehler")
+      setMeldung({ text: `${aktion}, aber die Mail an ${b.email} konnte nicht gesendet werden.`, fehler: true });
+    else setMeldung({ text: `${aktion} (keine E-Mail hinterlegt, keine Mail gesendet).` });
+  };
+
+  // Offene Anfrage bestätigen und dem Antragsteller eine Zusage mit Buchungslink schicken
+  const anfrageBestaetigen = async (b: Buchung) => {
+    const hinweis = b.email ? `\n\n${b.email} erhält eine Zusage mit dem Link zur verbindlichen Buchung.` : "";
+    if (!confirm(`Anfrage ${formatZeitraum(b.von, b.bis)} bestätigen?${hinweis}`)) return;
+    const daten = await anfrage(`/api/admin/buchungen/${b.id}`, "PATCH", { status: "BESTAETIGT", benachrichtigen: true });
+    if (!daten) return;
+    mailMeldung("Anfrage bestätigt", b, daten.mail);
+    if (entwurf?.id === b.id) setEntwurf(null);
+  };
+
+  // Offene Anfrage ablehnen (löschen) und dem Antragsteller absagen
+  const anfrageAblehnen = async (b: Buchung) => {
+    const hinweis = b.email ? `\n\n${b.email} erhält eine Absage per Mail.` : "";
+    if (!confirm(`Anfrage ${formatZeitraum(b.von, b.bis)} ablehnen und löschen?${hinweis}`)) return;
+    const daten = await anfrage(`/api/admin/buchungen/${b.id}?benachrichtigen=1`, "DELETE");
+    if (!daten) return;
+    mailMeldung("Anfrage abgelehnt", b, daten.mail);
+    if (entwurf?.id === b.id) setEntwurf(null);
+  };
+
+  // Link auf die Buchungsseite mit den gespeicherten Angaben an den Mieter schicken
+  const buchungslinkSenden = async (b: Buchung) => {
+    if (!b.email) return;
+    const ungespeichert =
+      entwurf?.id === b.id &&
+      (entwurf.von !== b.von || entwurf.bis !== b.bis || entwurf.name !== (b.name ?? "") || entwurf.email !== b.email);
+    if (ungespeichert) {
+      setMeldung({ text: "Bitte die Änderungen zuerst speichern – verschickt werden die gespeicherten Angaben.", fehler: true });
+      return;
+    }
+    if (!confirm(`Link zur verbindlichen Buchung (${formatZeitraum(b.von, b.bis)}) an ${b.email} senden?`)) return;
+    await anfrage(`/api/admin/buchungen/${b.id}/buchungslink`, "POST", undefined, `Buchungslink an ${b.email} gesendet.`);
+  };
 
   const einstellungenSpeichern = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -457,6 +499,16 @@ const BuchungsKalenderAdmin = () => {
                       </button>
                     </>
                   )}
+                  {ausgewaehlt?.email && (
+                    <button
+                      type="button"
+                      onClick={() => buchungslinkSenden(ausgewaehlt)}
+                      className="inline-flex items-center gap-2 rounded-full border border-brand-500 px-5 py-2 font-semibold text-brand-700 hover:bg-brand-50"
+                    >
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      Buchungslink senden
+                    </button>
+                  )}
                   {entwurf.id && (
                     <button
                       type="button"
@@ -493,21 +545,30 @@ const BuchungsKalenderAdmin = () => {
                         <span className="block text-slate-500">geblockt bis {formatZeit(b.geblocktBis)}</span>
                       )}
                     </button>
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={() => bestaetigen(b.id)}
+                        onClick={() => anfrageBestaetigen(b)}
                         className="rounded-full bg-tanne-500 px-3 py-1 text-xs font-bold text-white"
                       >
                         Bestätigen
                       </button>
                       <button
                         type="button"
-                        onClick={() => loeschen(b.id)}
+                        onClick={() => anfrageAblehnen(b)}
                         className="rounded-full border border-red-300 px-3 py-1 text-xs font-semibold text-red-700"
                       >
                         Ablehnen
                       </button>
+                      {b.email && (
+                        <button
+                          type="button"
+                          onClick={() => buchungslinkSenden(b)}
+                          className="rounded-full border border-brand-500 bg-white px-3 py-1 text-xs font-semibold text-brand-700"
+                        >
+                          Buchungslink senden
+                        </button>
+                      )}
                     </div>
                   </li>
                 ))}
