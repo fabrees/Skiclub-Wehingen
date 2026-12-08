@@ -267,6 +267,14 @@ const MtbTrail = () => {
             className="h-auto w-full max-w-[560px]"
           />
         </div>
+        <p className="mx-auto mt-5 max-w-3xl text-center text-xs leading-snug text-slate-600">
+          Dieses Projekt „Neubau eines MTB Trails SC Wehingen“ wurde als Vorhaben
+          des Landes Baden-Württemberg im Rahmen des GAP-Strategieplans
+          Deutschland 2023&nbsp;-&nbsp;2027 mit Mitteln der Europäischen Union im
+          Rahmen des Europäischen Landwirtschaftsfonds für die Entwicklung des
+          ländlichen Raums (ELER) und mit Mitteln des Landes Baden-Württemberg
+          finanziert.
+        </p>
       </section>
     </div>
   );
