@@ -1,11 +1,16 @@
 import Image from "next/image";
 import { Metadata } from "next";
-import { CalendarDays, Clock, MapPin, Trophy } from "lucide-react";
+import { CalendarDays, Clock, Mail, MapPin, Trophy } from "lucide-react";
 import HoverButton from "@/components/HoverButton";
 import Sprinter from "@/components/Sprinter";
 import MapConsent from "@/components/MapConsent";
 import {
+  ALBCUP_URL,
+  ANMELDESCHLUSS,
   ANMELDUNG_OFFEN,
+  ANSPRECHPARTNER,
+  AUSGABE,
+  INFOS,
   ANMELDUNG_URL,
   ERGEBNISSE_URL,
   fossiliuslaufTermin,
@@ -13,6 +18,8 @@ import {
   LAEUFE,
   MAPS_EMBED_URL,
   MAPS_LINK_URL,
+  VERANSTALTER_EMAIL,
+  VORANMELDUNG_EMAIL,
 } from "@/lib/fossiliuslauf";
 
 // Stündlich neu rendern, damit das Datum des nächsten Laufs aktuell bleibt
@@ -42,7 +49,7 @@ const gruppen: {
     gruppe: "Jugendliche",
     titel: "Läufe für Kinder",
     img: "/lauf-jung.jpg",
-    text: "Der Schülerlauf führt je nach Alter über 1,5 km (8–11 Jahre) oder 3,0 km (12–15 Jahre).",
+    text: "Der Schülerlauf führt je nach Jahrgang über 1,5 km (Jahrgang 2016–2019) oder 3,0 km (Jahrgang 2012–2015).",
     akzent: "bg-tanne-50 text-tanne-500",
   },
   {
@@ -66,7 +73,7 @@ const Fossiliuslauf = () => {
       <section className="bg-alb-50">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1fr_auto]">
           <div>
-            <p className="eyebrow text-brand-600">Seit 1985 · Teil des Silberdistel-Alb-Cups</p>
+            <p className="eyebrow text-brand-600">{AUSGABE}. Fossiliuslauf · Seit 1985 · Teil des Silberdistel-Alb-Cups</p>
             <h1 className="mt-3 text-4xl font-extrabold text-alb-900 sm:text-5xl">
               Fossiliuslauf
             </h1>
@@ -90,9 +97,13 @@ const Fossiliuslauf = () => {
                   Jetzt anmelden
                 </a>
               ) : (
-                <span className="rounded-full bg-white px-6 py-3 font-semibold text-slate-500 ring-1 ring-slate-200">
-                  Die Anmeldung für {termin.jahr} ist noch nicht geöffnet
-                </span>
+                <a
+                  href={`mailto:${VORANMELDUNG_EMAIL}?subject=${encodeURIComponent(`Voranmeldung ${AUSGABE}. Fossiliuslauf`)}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-bold text-white shadow hover:bg-brand-600"
+                >
+                  <Mail className="h-5 w-5" />
+                  Per E-Mail voranmelden
+                </a>
               )}
               <a
                 href="#zeitplan"
@@ -129,7 +140,7 @@ const Fossiliuslauf = () => {
               <div>
                 <dt className="text-sm text-slate-500">Ort</dt>
                 <dd className="font-bold text-alb-900">
-                  Skiclub Wehingen ·{" "}
+                  Skihütte auf dem Steighof ·{" "}
                   <a href="#anfahrt" className="text-brand-600 hover:underline">Anfahrt</a>
                 </dd>
               </div>
@@ -189,10 +200,72 @@ const Fossiliuslauf = () => {
             </li>
           ))}
         </ul>
+
+        <a
+          href={ALBCUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-6 flex items-center gap-5 rounded-2xl p-4 ring-1 ring-slate-200 transition hover:ring-brand-500 sm:gap-6 sm:p-5"
+        >
+          <Image
+            src="/silberdistel-albcup.png"
+            alt="Logo des Silberdistel-Alb-Cups"
+            width={640}
+            height={447}
+            className="h-14 w-auto shrink-0 sm:h-16"
+          />
+          <span className="text-sm leading-relaxed text-slate-600 sm:text-base">
+            Der Fossiliuslauf gehört zum{" "}
+            <span className="font-bold text-alb-900">Silberdistel-Alb-Cup</span>, der Laufserie
+            auf der Schwäbischen Alb. Hauptlauf, Jedermannlauf, Nordic Walking und die
+            Schülerläufe zählen zur Cup-Wertung.{" "}
+            <span className="whitespace-nowrap font-semibold text-brand-600 group-hover:underline">
+              silberdistel-albcup.de →
+            </span>
+          </span>
+        </a>
+      </section>
+
+      {/* ANMELDUNG & INFOS */}
+      <section className="bg-alb-50">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+          <p className="eyebrow text-brand-600">Ausschreibung {termin.jahr}</p>
+          <h2 className="mt-3 text-3xl font-extrabold text-alb-900 sm:text-4xl">
+            Anmeldung &amp; Infos
+          </h2>
+          <dl className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+              <dt className="font-bold text-alb-900">Voranmeldung</dt>
+              <dd className="mt-1 leading-relaxed">
+                Per E-Mail an{" "}
+                <a href={`mailto:${VORANMELDUNG_EMAIL}`} className="font-semibold text-brand-600 hover:underline">
+                  {VORANMELDUNG_EMAIL}
+                </a>{" "}
+                bis {ANMELDESCHLUSS}
+              </dd>
+            </div>
+            {INFOS.map(([titel, text]) => (
+              <div key={titel} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+                <dt className="font-bold text-alb-900">{titel}</dt>
+                <dd className="mt-1 leading-relaxed">{text}</dd>
+              </div>
+            ))}
+            <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+              <dt className="font-bold text-alb-900">Veranstalter &amp; Kontakt</dt>
+              <dd className="mt-1 leading-relaxed">
+                SC Wehingen · Ansprechpartner: {ANSPRECHPARTNER}
+                <br />
+                <a href={`mailto:${VERANSTALTER_EMAIL}`} className="font-semibold text-brand-600 hover:underline">
+                  {VERANSTALTER_EMAIL}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       {/* LÄUFE NACH ALTERSGRUPPE */}
-      <section className="bg-alb-50">
+      <section>
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="eyebrow text-brand-600">Für jedes Alter</p>
           <h2 className="mt-3 text-3xl font-extrabold text-alb-900 sm:text-4xl">Die Läufe</h2>
@@ -230,31 +303,33 @@ const Fossiliuslauf = () => {
       </section>
 
       {/* ERGEBNISSE */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
-        <Sprinter className="mx-auto hidden h-auto w-full max-w-md lg:block" />
-        <div>
-          <p className="eyebrow text-brand-600">Ergebnisse</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-alb-900 sm:text-4xl">
-            Ergebnisse &amp; Urkunden
-          </h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed">
-            Alle Ergebnislisten des Fossiliuslaufs – vom Bambinilauf bis zum
-            Hauptlauf – finden Sie live und übersichtlich bei raceresult.
-          </p>
-          <a
-            href={ERGEBNISSE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-bold text-white shadow hover:bg-brand-600"
-          >
-            <Trophy className="h-5 w-5" />
-            Zu den Ergebnissen
-          </a>
+      <section className="bg-alb-50">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2">
+          <Sprinter className="mx-auto hidden h-auto w-full max-w-md lg:block" />
+          <div>
+            <p className="eyebrow text-brand-600">Ergebnisse</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-alb-900 sm:text-4xl">
+              Ergebnisse &amp; Urkunden
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed">
+              Alle Ergebnislisten des Fossiliuslaufs – vom Bambinilauf bis zum
+              Hauptlauf – finden Sie live und übersichtlich bei raceresult.
+            </p>
+            <a
+              href={ERGEBNISSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-bold text-white shadow hover:bg-brand-600"
+            >
+              <Trophy className="h-5 w-5" />
+              Zu den Ergebnissen
+            </a>
+          </div>
         </div>
       </section>
 
       {/* ANFAHRT */}
-      <section id="anfahrt" className="scroll-mt-24 bg-alb-50">
+      <section id="anfahrt" className="scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
