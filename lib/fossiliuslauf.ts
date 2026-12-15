@@ -45,10 +45,6 @@ export const ANMELDUNG_OFFEN = false;
 export const ANMELDUNG_URL =
   "http://www.fossiliuslauf.sc-wehingen.de/anmeldung/anmeldung-2026.html";
 
-// Voranmeldung per E-Mail (laut Ausschreibung) und Anmeldeschluss
-export const VORANMELDUNG_EMAIL = "volkslauf@sc-wehingen.de";
-export const ANMELDESCHLUSS = "17.09.";
-
 // Kontakt des Veranstalters laut Ausschreibung
 export const VERANSTALTER_EMAIL = "info@sc-wehingen.de";
 export const ANSPRECHPARTNER = "Fabian Rees";

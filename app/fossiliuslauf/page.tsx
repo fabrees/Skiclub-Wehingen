@@ -6,7 +6,6 @@ import Sprinter from "@/components/Sprinter";
 import MapConsent from "@/components/MapConsent";
 import {
   ALBCUP_URL,
-  ANMELDESCHLUSS,
   ANMELDUNG_OFFEN,
   ANSPRECHPARTNER,
   AUSGABE,
@@ -19,7 +18,6 @@ import {
   MAPS_EMBED_URL,
   MAPS_LINK_URL,
   VERANSTALTER_EMAIL,
-  VORANMELDUNG_EMAIL,
 } from "@/lib/fossiliuslauf";
 
 // Stündlich neu rendern, damit das Datum des nächsten Laufs aktuell bleibt
@@ -230,16 +228,6 @@ const Fossiliuslauf = () => {
             Anmeldung &amp; Infos
           </h2>
           <dl className="mt-8 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
-              <dt className="font-bold text-alb-900">Voranmeldung</dt>
-              <dd className="mt-1 leading-relaxed">
-                Per E-Mail an{" "}
-                <a href={`mailto:${VORANMELDUNG_EMAIL}`} className="font-semibold text-brand-600 hover:underline">
-                  {VORANMELDUNG_EMAIL}
-                </a>{" "}
-                bis {ANMELDESCHLUSS}
-              </dd>
-            </div>
             {INFOS.map(([titel, text]) => (
               <div key={titel} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
                 <dt className="font-bold text-alb-900">{titel}</dt>
