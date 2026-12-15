@@ -4,7 +4,10 @@ import { naechsterFossiliuslauf } from "@/lib/verein";
 
 // Genauer Termin, sobald er feststeht, z.B. new Date(2027, 8, 26) für den
 // 26.09.2027 (Monat zählt ab 0). Solange null, wird nur "September <Jahr>" angezeigt.
-export const FESTER_TERMIN: Date | null = null;
+export const FESTER_TERMIN: Date | null = new Date(2027, 8, 26);
+
+// Wievielter Lauf ist der nächste? (2027 = 41. Fossiliuslauf)
+export const AUSGABE = 41;
 
 export type Termin = {
   fest: boolean;
@@ -42,6 +45,10 @@ export const ANMELDUNG_OFFEN = false;
 export const ANMELDUNG_URL =
   "http://www.fossiliuslauf.sc-wehingen.de/anmeldung/anmeldung-2026.html";
 
+// Kontakt des Veranstalters laut Ausschreibung
+export const VERANSTALTER_EMAIL = "info@sc-wehingen.de";
+export const ANSPRECHPARTNER = "Fabian Rees";
+
 export const ERGEBNISSE_URL =
   "https://my.raceresult.com/385773/results#0_8AF0E5";
 
@@ -62,13 +69,25 @@ export type Lauf = {
   gruppe: Gruppe;
 };
 
+export const ALBCUP_URL = "https://www.silberdistel-albcup.de/";
+
 // Zeitplan in Startreihenfolge
 export const LAEUFE: Lauf[] = [
   { start: "09:30", name: "Bambinilauf", alter: "2–4 Jahre", strecke: "100 m", startgeld: "kostenlos", gruppe: "Kinder" },
-  { start: "09:45", name: "Kidslauf", alter: "5–7 Jahre", strecke: "300 m", startgeld: "kostenlos", gruppe: "Kinder" },
-  { start: "10:00", name: "Schülerlauf", alter: "8–11 Jahre", strecke: "1,5 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
-  { start: "10:00", name: "Schülerlauf", alter: "12–15 Jahre", strecke: "3,0 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
-  { start: "11:00", name: "Hauptlauf", alter: "ab 15 Jahren", strecke: "11,2 km", startgeld: "8,00 €", gruppe: "Erwachsene" },
-  { start: "11:10", name: "Jedermannlauf", alter: "ab 15 Jahren", strecke: "6,0 km", startgeld: "6,00 €", gruppe: "Erwachsene" },
-  { start: "11:10", name: "Nordic Walking", alter: "ab 15 Jahren", strecke: "8,0 km", startgeld: "6,00 €", gruppe: "Erwachsene" },
+  { start: "09:40", name: "Kidslauf", alter: "5–7 Jahre", strecke: "300 m", startgeld: "kostenlos", gruppe: "Kinder" },
+  { start: "09:55", name: "Schülerlauf", alter: "8–11 Jahre (Jg. 2016–2019)", strecke: "1,5 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
+  { start: "10:10", name: "Schülerlauf", alter: "12–15 Jahre (Jg. 2012–2015)", strecke: "3,0 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
+  { start: "11:00", name: "Hauptlauf", alter: "ab 15 Jahren", strecke: "11,2 km", startgeld: "12,00 €", gruppe: "Erwachsene" },
+  { start: "11:10", name: "Jedermannlauf", alter: "ab 15 Jahren", strecke: "6,0 km", startgeld: "10,00 €", gruppe: "Erwachsene" },
+  { start: "11:10", name: "Nordic Walking", alter: "ab 15 Jahren", strecke: "8,0 km", startgeld: "8,00 €", gruppe: "Erwachsene" },
+];
+
+// Weitere Infos aus der Ausschreibung
+export const INFOS: [string, string][] = [
+  ["Start und Ziel", "Skihütte auf dem Steighof zwischen Wehingen und Böttingen"],
+  ["Nachmeldungen", "Bis 30 Minuten vor dem jeweiligen Start in der Skihütte (mit Nachmeldegebühr)"],
+  ["Siegerehrung", "Bambini und Schüler zeitnah nach ihrem Lauf, alle anderen ca. 13:00 Uhr"],
+  ["Preise", "Urkunden und Medaillen für Bambini, Kids, Schüler und Nordic-Walker; Pokale im Hauptlauf für die Schnellsten und je Klasse"],
+  ["Wertung", "Klasseneinteilung in 5er-Schritten; Mannschaftswertung: die 3 schnellsten Damen und Herren des Hauptlaufs je Verein"],
+  ["Umkleiden", "In der Skihütte des SC Wehingen"],
 ];
