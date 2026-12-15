@@ -50,7 +50,7 @@ export const VORANMELDUNG_EMAIL = "volkslauf@sc-wehingen.de";
 export const ANMELDESCHLUSS = "17.09.";
 
 // Kontakt des Veranstalters laut Ausschreibung
-export const VERANSTALTER_EMAIL = "wehingen@silberdistel-albcup.de";
+export const VERANSTALTER_EMAIL = "info@sc-wehingen.de";
 export const ANSPRECHPARTNER = "Fabian Rees";
 
 export const ERGEBNISSE_URL =
@@ -79,8 +79,8 @@ export const ALBCUP_URL = "https://www.silberdistel-albcup.de/";
 export const LAEUFE: Lauf[] = [
   { start: "09:30", name: "Bambinilauf", alter: "2–4 Jahre", strecke: "100 m", startgeld: "kostenlos", gruppe: "Kinder" },
   { start: "09:40", name: "Kidslauf", alter: "5–7 Jahre", strecke: "300 m", startgeld: "kostenlos", gruppe: "Kinder" },
-  { start: "09:55", name: "Schülerlauf", alter: "Jahrgang 2016–2019", strecke: "1,5 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
-  { start: "10:10", name: "Schülerlauf", alter: "Jahrgang 2012–2015", strecke: "3,0 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
+  { start: "09:55", name: "Schülerlauf", alter: "8–11 Jahre (Jg. 2016–2019)", strecke: "1,5 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
+  { start: "10:10", name: "Schülerlauf", alter: "12–15 Jahre (Jg. 2012–2015)", strecke: "3,0 km", startgeld: "4,00 €", gruppe: "Jugendliche" },
   { start: "11:00", name: "Hauptlauf", alter: "ab 15 Jahren", strecke: "11,2 km", startgeld: "12,00 €", gruppe: "Erwachsene" },
   { start: "11:10", name: "Jedermannlauf", alter: "ab 15 Jahren", strecke: "6,0 km", startgeld: "10,00 €", gruppe: "Erwachsene" },
   { start: "11:10", name: "Nordic Walking", alter: "ab 15 Jahren", strecke: "8,0 km", startgeld: "8,00 €", gruppe: "Erwachsene" },

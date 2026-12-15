@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Metadata } from "next";
-import { CalendarDays, Clock, Mail, MapPin, Trophy } from "lucide-react";
+import { CalendarDays, Clock, MapPin, Trophy } from "lucide-react";
 import HoverButton from "@/components/HoverButton";
 import Sprinter from "@/components/Sprinter";
 import MapConsent from "@/components/MapConsent";
@@ -97,13 +97,9 @@ const Fossiliuslauf = () => {
                   Jetzt anmelden
                 </a>
               ) : (
-                <a
-                  href={`mailto:${VORANMELDUNG_EMAIL}?subject=${encodeURIComponent(`Voranmeldung ${AUSGABE}. Fossiliuslauf`)}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-bold text-white shadow hover:bg-brand-600"
-                >
-                  <Mail className="h-5 w-5" />
-                  Per E-Mail voranmelden
-                </a>
+                <span className="rounded-full bg-white px-6 py-3 font-semibold text-slate-500 ring-1 ring-slate-200">
+                  Die Anmeldung für {termin.jahr} ist noch nicht geöffnet
+                </span>
               )}
               <a
                 href="#zeitplan"
