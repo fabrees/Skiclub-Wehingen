@@ -4,17 +4,21 @@ import { Sponsor, sponsorLevel, sponsoren, sponsorenByLevel } from "@/lib/sponso
 
 const SponsorCard = ({ sponsor }: { sponsor: Sponsor }) => {
   const content = (
-    <div className="flex h-32 w-52 items-center justify-center rounded-2xl bg-white p-4 ring-1 ring-slate-200 transition hover:ring-brand-500">
+    <div
+      className={`flex w-full items-center justify-center rounded-2xl bg-white ring-1 ring-slate-200 transition hover:ring-brand-500 ${
+        sponsor.level === "top" ? "h-36 p-6 sm:h-44" : "h-28 p-4 sm:h-36"
+      }`}
+    >
       {sponsor.logo ? (
         <Image
           src={sponsor.logo}
           alt={`Logo ${sponsor.name}`}
-          width={400}
-          height={250}
+          width={640}
+          height={400}
           className="h-full w-full object-contain"
         />
       ) : (
-        <span className="text-center text-lg font-bold text-alb-900">{sponsor.name}</span>
+        <span className="text-balance text-center text-sm font-bold text-alb-900 sm:text-lg">{sponsor.name}</span>
       )}
     </div>
   );
@@ -27,11 +31,36 @@ const SponsorCard = ({ sponsor }: { sponsor: Sponsor }) => {
       target="_blank"
       rel="noopener noreferrer"
       title={sponsor.name}
+      className="block"
     >
       {content}
     </a>
   );
 };
+
+const SponsorNames = ({ sponsors }: { sponsors: Sponsor[] }) => (
+  <ul className="mt-4 flex max-w-4xl flex-wrap justify-center gap-3">
+    {sponsors.map((sponsor) => (
+      <li
+        key={sponsor.name}
+        className="rounded-full bg-white px-4 py-2 text-center font-semibold text-alb-900 ring-1 ring-slate-200"
+      >
+        {sponsor.website ? (
+          <a
+            href={sponsor.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-brand-600 hover:underline"
+          >
+            {sponsor.name}
+          </a>
+        ) : (
+          sponsor.name
+        )}
+      </li>
+    ))}
+  </ul>
+);
 
 const SponsorList = () => {
   if (sponsoren.length === 0) {
@@ -65,11 +94,21 @@ const SponsorList = () => {
             </h3>
             <p className="text-center text-lg text-slate-500">{level.description}</p>
 
-            <div className="mt-4 flex flex-wrap justify-center gap-6">
-              {sponsorenDerStufe.map((sponsor) => (
-                <SponsorCard key={sponsor.name} sponsor={sponsor} />
-              ))}
-            </div>
+            {level.key === "unterstuetzer" ? (
+              <SponsorNames sponsors={sponsorenDerStufe} />
+            ) : (
+              <div
+                className={`mt-4 grid w-full ${
+                  level.key === "top"
+                    ? "gap-6 md:grid-cols-3"
+                    : "grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4"
+                }`}
+              >
+                {sponsorenDerStufe.map((sponsor) => (
+                  <SponsorCard key={sponsor.name} sponsor={sponsor} />
+                ))}
+              </div>
+            )}
           </div>
         );
       })}

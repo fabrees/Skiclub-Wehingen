@@ -253,6 +253,13 @@ const MtbTrail = () => {
         <p className="text-center text-sm font-bold text-slate-500">Gefördert durch</p>
         <div className="mt-6 flex flex-col items-center gap-8 sm:flex-row sm:justify-center sm:gap-12">
           <Image
+            src="/mtb/sponsoren/gemeinde-wehingen.png"
+            alt="Logo Gemeinde Wehingen, Landkreis Tuttlingen"
+            width={243}
+            height={68}
+            className="h-14 w-auto"
+          />
+          <Image
             src="/mtb/naturpark-obere-donau.png"
             alt="Logo Naturpark Obere Donau"
             width={174}
