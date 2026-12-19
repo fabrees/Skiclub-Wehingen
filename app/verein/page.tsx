@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Metadata } from "next";
+import MailAnzeigen from "@/components/MailAnzeigen";
 import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
@@ -9,15 +10,15 @@ export const metadata: Metadata = {
 };
 
 const ausschuss = [
-  { name: "Gerd Linse", rolle: "1. Vorstand", mail: "gerd@sc-wehingen.de" },
-  { name: "Katha Heyer", rolle: "2. Vorstand", mail: "katha@sc-wehingen.de" },
-  { name: "Reimar Oelte", rolle: "Kassierer", mail: "reimar@sc-wehingen.de" },
-  { name: "Daniel Rieger", rolle: "Schriftführer", mail: "daniel@sc-wehingen.de" },
-  { name: "Rüdiger Tack", rolle: "Hüttenwart", mail: "ruediger@sc-wehingen.de" },
-  { name: "Johannes Klaiber", rolle: "Beisitzer", mail: "johannes@sc-wehingen.de" },
-  { name: "Fabian Rees", rolle: "Beisitzer", mail: "fabian@sc-wehingen.de" },
-  { name: "Klemens Burkhard", rolle: "Beisitzer", mail: "klemens@sc-wehingen.de" },
-  { name: "Anne Merkt", rolle: "Beisitzerin", mail: "anne@sc-wehingen.de" },
+  { name: "Gerd Linse", rolle: "1. Vorstand", postfach: "gerd" },
+  { name: "Katha Heyer", rolle: "2. Vorstand", postfach: "katha" },
+  { name: "Reimar Oelte", rolle: "Kassierer", postfach: "reimar" },
+  { name: "Daniel Rieger", rolle: "Schriftführer", postfach: "daniel" },
+  { name: "Rüdiger Tack", rolle: "Hüttenwart", postfach: "ruediger" },
+  { name: "Johannes Klaiber", rolle: "Beisitzer", postfach: "johannes" },
+  { name: "Fabian Rees", rolle: "Beisitzer", postfach: "fabian" },
+  { name: "Klemens Burkhard", rolle: "Beisitzer", postfach: "klemens" },
+  { name: "Anne Merkt", rolle: "Beisitzerin", postfach: "anne" },
 ];
 
 const initialen = (name: string) =>
@@ -43,7 +44,7 @@ const Verein = () => {
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ausschuss.map((person) => (
             <li
-              key={person.mail}
+              key={person.name}
               className="flex items-center gap-4 rounded-2xl p-5 ring-1 ring-slate-200"
             >
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-alb-100 text-lg font-extrabold text-alb-600">
@@ -52,12 +53,7 @@ const Verein = () => {
               <span className="min-w-0">
                 <span className="block text-sm text-slate-500">{person.rolle}</span>
                 <span className="block text-lg font-bold text-alb-900">{person.name}</span>
-                <a
-                  href={`mailto:${person.mail}`}
-                  className="block truncate text-sm text-brand-600 hover:underline"
-                >
-                  {person.mail}
-                </a>
+                <MailAnzeigen name={person.name} postfach={person.postfach} />
               </span>
             </li>
           ))}
