@@ -17,7 +17,7 @@ const ausschuss = [
   { name: "Rüdiger Tack", rolle: "Hüttenwart", postfach: "ruediger" },
   { name: "Johannes Klaiber", rolle: "Beisitzer", postfach: "johannes" },
   { name: "Fabian Rees", rolle: "Beisitzer", postfach: "fabian" },
-  { name: "Klemens Burkhard", rolle: "Beisitzer", postfach: "klemens" },
+  { name: "Klemens Burkard", rolle: "Beisitzer", postfach: "klemens" },
   { name: "Anne Merkt", rolle: "Beisitzerin", postfach: "anne" },
 ];
 
